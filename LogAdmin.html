@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Dulce Refugio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --color-light: #f8f9fc;
+            --color-dark: #212529;
+            --color-gray: #6c757d;
+            --color-light-gray: #e9ecef;
+        }
+        
+        body {
+            background-color: #fff;
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+        
+        .sidebar {
+            min-height: 100vh;
+            background-color: var(--color-light);
+            border-right: 1px solid var(--color-light-gray);
+            position: fixed;
+            width: 220px;
+            z-index: 100;
+            padding: 2rem 0;
+        }
+        
+        .sidebar .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar .nav-link {
+            color: var(--color-dark);
+            padding: 0.8rem 1.5rem;
+            border-left: 3px solid transparent;
+        }
+        
+        .sidebar .nav-link:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+            border-left: 3px solid var(--color-gray);
+        }
+        
+        .sidebar .nav-link.active {
+            background-color: rgba(0, 0, 0, 0.05);
+            border-left: 3px solid var(--color-dark);
+            font-weight: 500;
+        }
+        
+        .sidebar-heading {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.75rem;
+            color: var(--color-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .content-wrapper {
+            margin-left: 220px;
+            width: calc(100% - 220px);
+            padding: 2rem;
+        }
+        
+        .topbar {
+            height: 70px;
+            border-bottom: 1px solid var(--color-light-gray);
+            background-color: #fff;
+        }
+        
+        .card-admin {
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            background-color: #fff;
+        }
+        
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--color-light-gray);
+            padding: 1.2rem 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0;
+            color: var(--color-dark);
+        }
+        
+        .btn-primary {
+            background-color: var(--color-dark);
+            border-color: var(--color-dark);
+            border-radius: 0;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: #000;
+            border-color: #000;
+        }
+        
+        .btn-outline-secondary {
+            border-radius: 0;
+            padding: 0.5rem 1.5rem;
+            border-color: var(--color-light-gray);
+            color: var(--color-gray);
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--color-dark);
+            margin-bottom: 2rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 0;
+            border: 1px solid var(--color-light-gray);
+            padding: 0.75rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--color-gray);
+            box-shadow: none;
+        }
+        
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 15px;
+            display: none;
+            border: 1px solid var(--color-light-gray);
+        }
+        
+        .file-upload-container {
+            border: 2px dashed var(--color-light-gray);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background-color: var(--color-light);
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--color-light-gray);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                min-height: auto;
+                padding: 1rem 0;
+            }
+            
+            .content-wrapper {
+                margin-left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="text-center p-4">
+            <h4 class="mb-0">DULCE REFUGIO</h4>
+            <p class="text-gray small mt-1">Panel de Administración</p>
+        </div>
+        <hr class="my-3">
+        
+        <ul class="nav flex-column">
+            <li class="sidebar-heading">Contenido</li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#" data-section="publicaciones">
+                    <i class="fas fa-file-alt me-2"></i>
+                    Publicaciones
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="eventos">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    Eventos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="ministerios">
+                    <i class="fas fa-hands-praying me-2"></i>
+                    Ministerios
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="materiales">
+                    <i class="fas fa-book me-2"></i>
+                    Materiales
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="nosotros">
+                    <i class="fas fa-users me-2"></i>
+                    Nosotros
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="reuniones">
+                    <i class="fas fa-clock me-2"></i>
+                    Reuniones
+                </a>
+            </li>
+            <li class="nav-item mt-5">
+                <a class="nav-link" href="#">
+                    <i class="fas fa-sign-out-alt me-2"></i>
+                    Cerrar Sesión
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="content-wrapper">
+        <nav class="navbar navbar-expand topbar mb-4 static-top shadow-sm bg-white">
+            <div class="container-fluid">
+                <button id="sidebarToggle" class="btn btn-link d-md-none">
+                    <i class="fa fa-bars"></i>
+                </button>
+                
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-none d-lg-inline text-gray-600 small">Administrador</span>
+                            <i class="fas fa-user-circle ms-2 fa-lg"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <h1 class="page-title">Administrar Contenido</h1>
+
+            <div class="content-section active" id="publicaciones-section">
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h2 class="section-title">Publicaciones</h2>
+                </div>
+
+                <div class="row">
+                    <div class="col-xl-8">
+                        <div class="card-admin card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title">Crear Nueva Publicación</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="publicacionForm">
+                                    <div class="mb-4">
+                                        <label for="publicacionTitle" class="form-label">Título de la Publicación</label>
+                                        <input type="text" class="form-control" id="publicacionTitle" placeholder="Ingresa el título" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="publicacionDescription" class="form-label">Contenido</label>
+                                        <textarea class="form-control" id="publicacionDescription" rows="6" placeholder="Escribe el contenido de la publicación" required></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label">Imágenes (múltiples)</label>
+                                        <div class="file-upload-container">
+                                            <i class="fas fa-cloud-upload-alt fa-2x mb-3"></i>
+                                            <p>Arrastra tus imágenes aquí o haz clic para seleccionar</p>
+                                            <input class="form-control" type="file" id="publicacionImages" accept="image/*" multiple>
+                                        </div>
+                                        <div class="form-text">Formatos aceptados: JPG, PNG, GIF. Puedes seleccionar múltiples archivos.</div>
+                                        <div id="imagePreviews" class="mt-3"></div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                        <button type="button" class="btn btn-outline-secondary me-md-2">Cancelar</button>
+                                        <button type="submit" class="btn btn-primary">Publicar</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4">
+                        <div class="card-admin card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title">Publicaciones Recientes</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="list-group list-group-flush">
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Retiro espiritual 2023</h6>
+                                            <small>Hace 2 días</small>
+                                        </div>
+                                        <p class="mb-1 text-truncate">Un tiempo de renovación y encuentro con Dios...</p>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Nuevo grupo de jóvenes</h6>
+                                            <small>Hace 5 días</small>
+                                        </div>
+                                        <p class="mb-1 text-truncate">Iniciamos un nuevo grupo para jóvenes entre 18-25 años...</p>
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                                        <div class="d-flex w-100 justify-content-between">
+                                            <h6 class="mb-1">Campamento de verano</h6>
+                                            <small>Hace 1 semana</small>
+                                        </div>
+                                        <p class="mb-1 text-truncate">Inscripciones abiertas para el campamento de verano...</p>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="eventos-section">
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h2 class="section-title">Eventos</h2>
+                </div>
+
+                <div class="row">
+                    <div class="col-xl-8">
+                        <div class="card-admin card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title">Crear Nuevo Evento</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="eventoForm">
+                                    <div class="mb-4">
+                                        <label for="eventoTitle" class="form-label">Título del Evento</label>
+                                        <input type="text" class="form-control" id="eventoTitle" placeholder="Ingresa el título del evento" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="eventoDescription" class="form-label">Descripción</label>
+                                        <textarea class="form-control" id="eventoDescription" rows="4" placeholder="Describe el evento" required></textarea>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <label for="eventoFecha" class="form-label">Fecha del Evento</label>
+                                            <input type="date" class="form-control" id="eventoFecha" required>
+                                        </div>
+                                        <div class="col-md-6 mb-4">
+                                            <label for="eventoHora" class="form-label">Hora</label>
+                                            <input type="time" class="form-control" id="eventoHora">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="eventoLugar" class="form-label">Lugar</label>
+                                        <input type="text" class="form-control" id="eventoLugar" placeholder="¿Dónde se realizará?">
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label">Materiales del evento (opcional)</label>
+                                        <div class="file-upload-container">
+                                            <i class="fas fa-cloud-upload-alt fa-2x mb-3"></i>
+                                            <p>Arrastra archivos aquí o haz clic para seleccionar</p>
+                                            <input class="form-control" type="file" id="eventoArchivos" multiple>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                        <button type="button" class="btn btn-outline-secondary me-md-2">Cancelar</button>
+                                        <button type="submit" class="btn btn-primary">Crear Evento</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section" id="materiales-section">
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h2 class="section-title">Materiales</h2>
+                </div>
+
+                <div class="row">
+                    <div class="col-xl-8">
+                        <div class="card-admin card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title">Subir Nuevo Material</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="materialForm">
+                                    <div class="mb-4">
+                                        <label for="materialTitle" class="form-label">Título del Material</label>
+                                        <input type="text" class="form-control" id="materialTitle" placeholder="Ingresa el título" required>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="materialDescription" class="form-label">Descripción</label>
+                                        <textarea class="form-control" id="materialDescription" rows="4" placeholder="Describe el material" required></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="materialCategory" class="form-label">Categoría</label>
+                                        <select class="form-select" id="materialCategory" required>
+                                            <option value="">Selecciona una categoría</option>
+                                            <option value="libros">Libros</option>
+                                            <option value="estudios">Estudios Bíblicos</option>
+                                            <option value="guias">Guías</option>
+                                            <option value="audiovisual">Material Audiovisual</option>
+                                            <option value="otros">Otros</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label">Archivos</label>
+                                        <div class="file-upload-container">
+                                            <i class="fas fa-cloud-upload-alt fa-2x mb-3"></i>
+                                            <p>Arrastra los archivos aquí o haz clic para seleccionar</p>
+                                            <input class="form-control" type="file" id="materialArchivos" multiple required>
+                                        </div>
+                                        <div class="form-text">Puedes subir múltiples archivos relacionados con este material.</div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                        <button type="button" class="btn btn-outline-secondary me-md-2">Cancelar</button>
+                                        <button type="submit" class="btn btn-primary">Subir Material</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="sticky-footer bg-white mt-5">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Copyright &copy; Dulce Refugio 2023</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+                
+                this.classList.add('active');
+                
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                const sectionId = this.getAttribute('data-section') + '-section';
+                document.getElementById(sectionId).classList.add('active');
+            });
+        });
+        
+        document.getElementById('publicacionImages').addEventListener('change', function(e) {
+            const files = e.target.files;
+            const previewContainer = document.getElementById('imagePreviews');
+            previewContainer.innerHTML = '';
+            
+            if (files) {
+                Array.from(files).forEach(file => {
+                    if (file.type.match('image.*')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const div = document.createElement('div');
+                            div.className = 'd-inline-block me-2 mb-2';
+                            div.innerHTML = `<img src="${e.target.result}" class="preview-image" style="display:block; max-height: 100px;">`;
+                            previewContainer.appendChild(div);
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+        
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.querySelector('.content-wrapper').classList.toggle('active');
+        });
+        
+        document.getElementById('publicacionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Publicación creada correctamente');
+            this.reset();
+            document.getElementById('imagePreviews').innerHTML = '';
+        });
+        
+        document.getElementById('eventoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Evento creado correctamente');
+            this.reset();
+        });
+        
+        document.getElementById('materialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Material subido correctamente');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

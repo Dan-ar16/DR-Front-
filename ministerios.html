@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Refugio</title>
+    
+    <link rel="stylesheet" href="Styles/styleIndex.css"> 
+    <link rel="stylesheet" href="Styles/styleFooter.css"> 
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* Estilos para las tarjetas */
+        .cards-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .card-description {
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .card-date, .card-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        .card-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .card-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .eventos-section .card-btn {
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+        }
+        
+        .ministerios-section .card-btn {
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+        }
+        
+        .materiales-section .card-btn {
+            background: linear-gradient(135deg, #000000 0%, #000000 100%);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+  <div class="loader">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+
+    <header>
+        <button class="menu-btn" id="menu-toggle">
+            &#9776;
+        </button>
+        <img src="images/Logo.png" alt="Logo" class="logo">
+    </header>
+
+<aside class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="index.html">Inicio</a>
+    <a href="ministerios.html">Ministerios</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="materiales.html">Materiales</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+   <main>
+    <section class="ministerios-section cards-container">
+            <h2 class="section-title">Nuestros Ministerios</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <img src="images/ministerio1.jpg" alt="Ministerio de Alabanza" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Ministerio de Alabanza</h3>
+                        <p class="card-description">Únete a nuestro equipo de alabanza y adoración. Músicos, vocalistas y técnicos son bienvenidos.</p>
+                        <div class="card-meta">
+                            <span class="card-date">
+                                <i class="fas fa-clock"></i>
+                                Jueves 7:00 PM
+                            </span>
+                            <span class="card-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Sala de Ensayo
+                            </span>
+                        </div>
+                        <a href="#" class="card-btn">Unirse</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="images/ministerio2.jpg" alt="Ministerio de Niños" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Ministerio de Niños</h3>
+                        <p class="card-description">Programas especiales para niños donde aprenden de Dios de manera divertida y creativa.</p>
+                        <div class="card-meta">
+                            <span class="card-date">
+                                <i class="fas fa-clock"></i>
+                                Domingos 10:00 AM
+                            </span>
+                            <span class="card-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Salón de Niños
+                            </span>
+                        </div>
+                        <a href="#" class="card-btn">Voluntariado</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="images/ministerio3.jpg" alt="Ministerio Social" class="card-img">
+                    <div class="card-content">
+                        <h3 class="card-title">Ministerio Social</h3>
+                        <p class="card-description">Servimos a la comunidad, programas de ayuda, alimentación y apoyo a familias necesitadas.</p>
+                        <div class="card-meta">
+                            <span class="card-date">
+                                <i class="fas fa-clock"></i>
+                                Sábados 9:00 AM
+                            </span>
+                            <span class="card-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Centro Comunitario
+                            </span>
+                        </div>
+                        <a href="#" class="card-btn">Participar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+   </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="ministerios.html">Ministerios</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="bi bi-envelope-fill"></i> correo@ejemplo.com</p>
+                <p><i class="bi bi-telephone-fill"></i> +52 123 456 7890</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <ul>
+                        <li>
+                            <a class="facebook" href="https://www.facebook.com/profile.php?id=61575051922928&locale=es_LA">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Dulce Refugio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const closeBtn = document.getElementById('close-btn');
+        const overlay = document.getElementById('overlay');
+
+        menuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        window.addEventListener('load', () => {
+            const loader = document.querySelector('.loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 400);
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

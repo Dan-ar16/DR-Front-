@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Refugio</title>
+    
+    <link rel="stylesheet" href="Styles/styleIndex.css"> 
+    <link rel="stylesheet" href="Styles/styleFooter.css"> 
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <div class="loader">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </div>
+
+    <header>
+        <button class="menu-btn" id="menu-toggle">
+            &#9776; 
+        </button>
+        <img src="images/Logo.png" alt="Logo" class="logo">
+    </header>
+
+<aside class="sidebar" id="sidebar">
+    <button class="close-btn" id="close-btn">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="index.html">Inicio</a>
+    <a href="ministerios.html">Ministerios</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="materiales.html">Materiales</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="contacto.html">Contacto</a>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+   <main>
+    
+   </main>
+<footer class="footer">
+  <div class="footer-container">
+  
+
+    <div class="footer-section">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Ministerios</a></li>
+        <li><a href="#">Eventos</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contacto</h4>
+      <p><i class="bi bi-envelope-fill"></i> correo@ejemplo.com</p>
+      <p><i class="bi bi-telephone-fill"></i> +52 123 456 7890</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Síguenos</h4>
+      <div class="social-icons">
+        <ul>
+          <li>
+            <a class="facebook" href="https://www.facebook.com/profile.php?id=61575051922928&locale=es_LA">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="29"
+                height="29"
+                fill="currentColor"
+                class="bi bi-facebook"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"
+                ></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Dulce Refugio. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+  <script>
+   const menuBtn = document.getElementById('menu-toggle');
+   const sidebar = document.getElementById('sidebar');
+   const icon = menuBtn.querySelector('i');
+   const closeBtn = document.getElementById('close-btn');
+   const overlay = document.getElementById('overlay');
+
+   menuBtn.addEventListener('click', () => {
+     sidebar.classList.toggle('active');
+     overlay.classList.toggle('active');
+
+     if (sidebar.classList.contains('active')) {
+       icon.classList.remove('fa-bars');
+       icon.classList.add('fa-xmark');
+     } else {
+       icon.classList.remove('fa-xmark');
+       icon.classList.add('fa-bars');
+     }
+   });
+
+document.addEventListener('DOMContentLoaded', function() {
+    const track = document.querySelector('.carousel-track');
+    const cards = document.querySelectorAll('.meeting-card');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    const indicators = document.querySelectorAll('.indicator');
+    
+    let currentIndex = 0;
+    const cardCount = cards.length;
+    const cardWidth = cards[0].offsetWidth + 30; 
+    
+    // Función para mover el carrusel
+    function moveCarousel() {
+        track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+        
+        indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index === currentIndex);
+        });
+    }
+    
+     nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % cardCount;
+        moveCarousel();
+    });
+    
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + cardCount) % cardCount;
+        moveCarousel();
+    });
+    
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            currentIndex = index;
+            moveCarousel();
+        });
+    });
+    
+});
+
+   closeBtn.addEventListener('click', () => {
+     sidebar.classList.remove('active');
+     overlay.classList.remove('active');
+     icon.classList.remove('fa-xmark');
+     icon.classList.add('fa-bars');
+   });
+
+   overlay.addEventListener('click', () => {
+     sidebar.classList.remove('active');
+     overlay.classList.remove('active');
+     icon.classList.remove('fa-xmark');
+     icon.classList.add('fa-bars');
+   });
+
+   window.addEventListener('load', () => {
+     const loader = document.querySelector('.loader');
+     loader.style.opacity = '0';
+     setTimeout(() => loader.style.display = 'none', 400);
+   });
+
+   document.getElementById('year').textContent = new Date().getFullYear();
+   // Redirección para el botón ver mas
+    document.getElementById('about-more-btn').addEventListener('click', function() {
+    window.location.href = 'nosotros.html';
+  });
+
+   document.addEventListener('DOMContentLoaded', function() {
+     const slides = document.querySelectorAll('.carousel-slide');
+     const indicators = document.querySelectorAll('.carousel-indicator');
+     const prevBtn = document.querySelector('.carousel-control.prev');
+     const nextBtn = document.querySelector('.carousel-control.next');
+     let currentSlide = 0;
+     let slideInterval;
+
+     slides.forEach((slide, index) => {
+         if (slide.classList.contains('active')) {
+             currentSlide = index;
+         }
+     });
+
+     
+
+     function showSlide(n) {
+       slides.forEach(slide => slide.classList.remove('active'));
+       indicators.forEach(indicator => indicator.classList.remove('active'));
+       
+       currentSlide = (n + slides.length) % slides.length;
+       
+       slides[currentSlide].classList.add('active');
+       indicators[currentSlide].classList.add('active');
+     }
+
+     function nextSlide() {
+       showSlide(currentSlide + 1);
+     }
+
+     function startSlideShow() {
+       slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+     }
+
+     nextBtn.addEventListener('click', () => {
+       clearInterval(slideInterval);
+       nextSlide();
+       startSlideShow();
+     });
+
+     prevBtn.addEventListener('click', () => {
+       clearInterval(slideInterval);
+       showSlide(currentSlide - 1);
+       startSlideShow();
+     });
+
+     indicators.forEach((indicator, index) => {
+       indicator.addEventListener('click', () => {
+         clearInterval(slideInterval);
+         showSlide(index);
+         startSlideShow();
+       });
+     });
+
+     startSlideShow();
+   });
+  </script>
+    
+</body>
+</html>
